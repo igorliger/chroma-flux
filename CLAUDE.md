@@ -70,7 +70,7 @@ A Vercel **não é mais usada** (projeto excluído em 27/09/2026).
 
 ## Supabase
 
-- Migrações em `supabase/migrations/NNNN_nome.sql` (hoje até **0042**). Cada
+- Migrações em `supabase/migrations/NNNN_nome.sql` (hoje até **0043**). Cada
   migração nova também é **anexada em `supabase/schema.sql`** antes do marcador
   `13. VERIFICAÇÃO`. Tipos à mão em `src/lib/database.types.ts`.
 - **Migrações são aplicadas sozinhas na publicação** (desde 14/10/2026):
@@ -159,6 +159,12 @@ A Vercel **não é mais usada** (projeto excluído em 27/09/2026).
   Selo "Contém vídeo" nas listas; a próxima ocorrência herda o link.
 - Concluir antes do dia do prazo é recusado (0031), exceto tarefa pessoal
   (`is_personal`) e lembrete pessoal (0035).
+- Redefinir senha de alguém da equipe (0043): Configurações › equipe, ícone de
+  chave → link de uso único (24 h) por e-mail (Resend) e também mostrado ao
+  dono para copiar. `/redefinir-senha/<token>`: o banco guarda só o SHA-256 do
+  token (`password_reset_links`); `redeem_password_reset` grava a senha em
+  `auth.users` (bcrypt via pgcrypto) e o site já faz o login. Só o
+  proprietário, só para quem está em `team_members` dele.
 - Login: com senha errada o e-mail continua preenchido (React 19 reseta
   `<form action>` — usar `onSubmit` + `startTransition`).
 - `friendlyError` repassa mensagens que começam com "Você ".
