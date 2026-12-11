@@ -6,7 +6,14 @@ import { getSupabasePublishableKey, getSupabaseUrl, isSupabaseConfigured } from 
 
 // "/convite": página do link do e-mail de convite — quem chega nela ainda
 // não tem conta ou não está logado.
-const PUBLIC_ROUTES = ["/login", "/cadastro", "/auth", "/recuperar-senha", "/convite"];
+const PUBLIC_ROUTES = [
+  "/login",
+  "/cadastro",
+  "/auth",
+  "/recuperar-senha",
+  "/redefinir-senha",
+  "/convite",
+];
 
 function isPublic(pathname: string) {
   return pathname === "/" || PUBLIC_ROUTES.some((route) => pathname.startsWith(route));

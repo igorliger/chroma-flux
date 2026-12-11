@@ -491,6 +491,20 @@ export type Database = {
         Relationships: [];
       };
       /** Interruptor do dono: adiar por feriado em todas as tarefas (0037). */
+      password_reset_links: {
+        Row: {
+          id: string;
+          user_id: string;
+          requested_by: string;
+          token_hash: string;
+          created_at: string;
+          expires_at: string;
+          used_at: string | null;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       holiday_settings: {
         Row: { owner_id: string; week_shift_all: boolean; updated_at: string };
         Insert: { owner_id: string; week_shift_all?: boolean; updated_at?: string };
@@ -696,6 +710,18 @@ export type Database = {
       is_blocked_by_access_window: {
         Args: Record<string, never>;
         Returns: boolean;
+      };
+      create_password_reset: {
+        Args: { p_user: string; p_token_hash: string };
+        Returns: { email: string; full_name: string | null };
+      };
+      password_reset_info: {
+        Args: { p_token_hash: string };
+        Returns: { email: string; full_name: string | null } | null;
+      };
+      redeem_password_reset: {
+        Args: { p_token_hash: string; p_password: string };
+        Returns: string;
       };
       set_password_code: {
         Args: { p_hmac: string };
