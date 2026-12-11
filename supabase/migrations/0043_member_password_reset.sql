@@ -2,13 +2,12 @@
 -- 0043 — Proprietário pede para alguém da equipe redefinir a senha
 -- =============================================================================
 -- Em Configurações › Convidados e funções, o proprietário clica em
--- "Redefinir senha" numa pessoa da equipe. O site cria um link de uso único
--- (vale 24 h) e manda por e-mail para ela; a pessoa abre o link, escolhe a
--- senha nova e já entra.
+-- "Redefinir senha" numa pessoa da equipe. O site gera um link de uso único
+-- (vale 24 h) para ele copiar e mandar à pessoa (WhatsApp etc.); ela abre o
+-- link, escolhe a senha nova e já entra.
 --
 -- O token do link nunca fica no banco: o site guarda só o SHA-256 dele, e
--- só quem tem o link consegue usar. Sem depender do e-mail do Supabase Auth
--- (o e-mail sai pelo Resend do site).
+-- só quem tem o link consegue usar.
 --
 -- É seguro rodar de novo.
 

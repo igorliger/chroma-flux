@@ -191,7 +191,7 @@ export function TeamPanel({ equipe }: { equipe: TeamOverview }) {
         open={senhaDe !== null}
         onClose={fecharSenha}
         title={`Redefinir a senha de ${senhaDe?.name ?? ""}?`}
-        description="A pessoa recebe por e-mail um link para criar a senha nova e já entrar. O link vale por 24 horas e uma vez só; até ela usar, a senha atual continua valendo."
+        description="Gera um link para você copiar e mandar (WhatsApp, por exemplo). Pelo link a pessoa cria a senha nova e já entra. Vale por 24 horas e uma vez só; até ela usar, a senha atual continua valendo."
         size="sm"
       >
         <div className="space-y-3">
@@ -199,9 +199,6 @@ export function TeamPanel({ equipe }: { equipe: TeamOverview }) {
           <FormSuccess>{senhaResultado.success}</FormSuccess>
           {senhaResultado.link && (
             <div className="space-y-2">
-              <p className="text-xs text-ink-500">
-                Se preferir, copie o link e mande pelo WhatsApp:
-              </p>
               <div className="flex items-center gap-2">
                 <input
                   readOnly
@@ -240,7 +237,7 @@ export function TeamPanel({ equipe }: { equipe: TeamOverview }) {
                   loading={pendente}
                   onClick={() => senhaDe && pedirNovaSenha(senhaDe.userId)}
                 >
-                  Enviar link
+                  Gerar link
                 </Button>
               </>
             )}

@@ -4,29 +4,26 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
-import { sendPasswordResetLinkEmail } from "@/lib/email";
 import { getSiteUrl } from "@/lib/env";
 import { gerarTokenDeSenha, hashDoToken, tokenValido } from "@/lib/password-reset-token";
-import { requireUser } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
 
 export type PasswordResetRequestState = {
   error?: string;
   success?: string;
-  /** O link também aparece para o proprietário, para mandar por outro meio se o e-mail falhar. */
+  /** Link para o proprietário copiar e mandar (WhatsApp etc.). */
   link?: string;
 };
 
 /**
  * Configurações › equipe: o proprietário pede para alguém da equipe criar uma
- * senha nova. Gera um link de uso único (24 h) e manda por e-mail (0043).
+ * senha nova. Gera um link de uso único (24 h) para ele copiar e mandar (0043).
  */
 export async function requestMemberPasswordResetAction(
   userId: string,
 ): Promise<PasswordResetRequestState> {
   if (!z.string().uuid().safeParse(userId).success) return { error: "Pessoa inválida." };
 
-  const user = await requireUser();
   const supabase = await createClient();
   const token = gerarTokenDeSenha();
 
@@ -39,26 +36,10 @@ export async function requestMemberPasswordResetAction(
     return { error: "Não foi possível criar o link. Tente de novo." };
   }
 
-  const link = `${getSiteUrl()}/redefinir-senha/${token}`;
-  const { data: eu } = await supabase
-    .from("profiles")
-    .select("full_name")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  const envio = await sendPasswordResetLinkEmail({
-    to: pessoa.email,
-    requesterName: eu?.full_name || "O administrador da equipe",
-    link,
-  });
-
-  const nome = pessoa.full_name || pessoa.email;
-  return envio.sent
-    ? { success: `Enviamos para ${pessoa.email} um link para ${nome} criar a senha nova.`, link }
-    : {
-        error: `O e-mail não pôde ser enviado (${envio.error ?? "motivo desconhecido"}). Copie o link abaixo e mande para ${nome} por outro meio.`,
-        link,
-      };
+  return {
+    success: `Link criado para ${pessoa.full_name || pessoa.email}. Copie e mande para a pessoa.`,
+    link: `${getSiteUrl()}/redefinir-senha/${token}`,
+  };
 }
 
 export type RedeemPasswordState = { error?: string };

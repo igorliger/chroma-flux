@@ -160,8 +160,8 @@ A Vercel **não é mais usada** (projeto excluído em 27/09/2026).
 - Concluir antes do dia do prazo é recusado (0031), exceto tarefa pessoal
   (`is_personal`) e lembrete pessoal (0035).
 - Redefinir senha de alguém da equipe (0043): Configurações › equipe, ícone de
-  chave → link de uso único (24 h) por e-mail (Resend) e também mostrado ao
-  dono para copiar. `/redefinir-senha/<token>`: o banco guarda só o SHA-256 do
+  chave → gera link de uso único (24 h) que o dono copia e manda (sem
+  e-mail, a pedido do Igor). `/redefinir-senha/<token>`: o banco guarda só o SHA-256 do
   token (`password_reset_links`); `redeem_password_reset` grava a senha em
   `auth.users` (bcrypt via pgcrypto) e o site já faz o login. Só o
   proprietário, só para quem está em `team_members` dele.
